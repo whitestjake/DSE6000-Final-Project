@@ -1,0 +1,7 @@
+industry_label,our_weighted_avg_wkly,bls_us000_avg_wkly,diff_dollars,diff_pct,our_employment,bls_employment,employment_coverage_pct
+Total_All_Industries,1426.0,1454.0,-28.0,-1.93,149493074,154990441,96.45
+Manufacturing,1631.14,1643.0,-11.86,-0.72,12491246,12733350,98.1
+Retail_Trade,799.07,809.0,-9.93,-1.23,15285407,15479194,98.75
+Information_Tech_Media,3394.41,3355.0,39.41,1.17,2533711,2904986,87.22
+Healthcare_Social_Assistance,1250.13,1243.0,7.13,0.57,21085985,22217638,94.91
+Accommodation_Food_Services,573.99,574.0,-0.01,-0.0,13796917,14092895,97.9
