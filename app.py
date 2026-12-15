@@ -1,4 +1,3 @@
-
 """
 app.py - "Inflation vs. Paychecks" Plotly Dash story (DSE6000 final project).
 
@@ -18,7 +17,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 
-import charts as charts
+import charts
+import predict
 
 # ==============================================================================
 # Written insights: edit these as a team (rubric: "Written Insights & Narrative")
@@ -41,6 +41,8 @@ INSIGHTS = {
              "reveal about where jobs in this industry are concentrated?",
     "range": "TODO: Which occupations have the most upside from entry level to senior level, and which are flat?",
     "bubble": "TODO: Do metros where this job is concentrated pay more? Is the relationship strong (see r)?",
+    "model": "TODO: Which inputs matter most? How well can scale and location alone predict pay, and what "
+             "might the models be missing (cost of living, specific employers, occupation mix)?",
 }
 
 INTRO = (
@@ -58,7 +60,7 @@ RESEARCH_QUESTIONS = [
     "Which occupations and metro areas offer the most room for pay to outrun inflation?",
 ]
 
-TEAM = "Team members: TODO"
+TEAM = "Group 9: Jacob White, Malak Amireh and Justin Krause"
 
 # ==============================================================================
 # Data for control options
@@ -260,11 +262,65 @@ tab_occupations = html.Div([
     ], "bubble"),
 ])
 
-tab_predict = html.Div(className="card prose", children=[
-    html.H3("Predict (Task 5)"),
-    html.P("Coming next: train two models in train_model.py, then add input controls here that run the "
-           "winning model live."),
-])
+def predict_tab() -> html.Div:
+    if not predict.available():
+        return html.Div(className="card prose", children=[
+            html.H3("Predict (Task 5)"),
+            html.P("No trained models found. Run  python train_model.py  and restart the app."),
+        ])
+    rep = predict.report()
+    reg, clf = rep["regression"], rep["classification"]
+    return html.Div([
+        html.Div(className="card prose", children=[
+            html.H3("Can workplace size, scale and location predict a county's paycheck?"),
+            html.P("Two models trained on 2024 QCEW county data (one row per county and industry). Pick an "
+                   "industry and state and describe the county's workforce: the regression model predicts "
+                   "the average weekly wage, and the classification model estimates the chance that the "
+                   "county pays above the typical county in that industry."),
+            html.P(f"Inputs used by both models: {', '.join(rep['features'])}. Wage-derived columns "
+                   "(total wages, average annual pay) are deliberately excluded to avoid target leakage.",
+                   className="muted"),
+        ]),
+        html.Div(className="card", children=[
+            html.Div(className="controls", children=[
+                control("Industry", dcc.Dropdown(id="p-industry", options=SECTOR_OPTIONS,
+                                                 value=DEFAULT_SECTOR, clearable=False)),
+                control("State", dcc.Dropdown(id="p-state", options=STATE_OPTIONS, value="MI",
+                                              clearable=False)),
+                control("Workers in this industry in the county",
+                        dcc.Input(id="p-employment", type="number", min=1, step=1, value=1000,
+                                  debounce=True, className="num-input")),
+                control("Establishments (business locations)",
+                        dcc.Input(id="p-estabs", type="number", min=1, step=1, value=50,
+                                  debounce=True, className="num-input")),
+            ]),
+            html.Div(id="p-output"),
+        ]),
+        html.Div(className="card prose", children=[
+            html.H3("Regression: predicting the weekly wage"),
+            html_table(predict.metrics_table("regression")),
+            html.P([html.B("Why this model: "), reg["why"]]),
+            dcc.Graph(figure=predict.actual_vs_predicted_fig(), config=GRAPH_CONFIG),
+        ]),
+        html.Div(className="card prose", children=[
+            html.H3("Classification: above or below the industry's median county?"),
+            html.P(f"Classes are balanced ({clf['class_balance']:.0%} above median), so accuracy is a fair "
+                   "summary; ROC-AUC measures ranking quality across all thresholds.", className="muted"),
+            html_table(predict.metrics_table("classification")),
+            html.P([html.B("Why this model: "), clf["why"]]),
+            html.Div(className="two-col", children=[
+                dcc.Graph(figure=predict.roc_fig(), config=GRAPH_CONFIG),
+                dcc.Graph(figure=predict.confusion_fig(), config=GRAPH_CONFIG),
+            ]),
+        ]),
+        html.Div(className="card", children=[
+            dcc.Graph(figure=predict.importance_fig(), config=GRAPH_CONFIG),
+            html.P([html.B("Insight: "), INSIGHTS["model"]], className="insight"),
+        ]),
+    ])
+
+
+tab_predict = predict_tab()
 
 app.layout = html.Div(className="page", children=[
     html.Header(className="header", children=[
@@ -366,6 +422,47 @@ def update_range(soc, top_n, sort_by):
 def update_bubble(occ_code, floor, nonmetro):
     fig = charts.msa_concentration_bubble(occ_code, min_emp=floor, include_nonmetro=bool(nonmetro))
     return fig if fig.data and len(fig.data[0].x) else empty_fig("No metro areas meet this employment floor.")
+
+
+def _result_card(title: str, value: str, sub: str) -> html.Div:
+    return html.Div(className="kpi", children=[html.Div(title, className="kpi-title"),
+                                               html.Div(value, className="kpi-value"),
+                                               html.Div(sub, className="kpi-sub")])
+
+
+@app.callback(Output("p-output", "children"),
+              Input("p-industry", "value"), Input("p-state", "value"),
+              Input("p-employment", "value"), Input("p-estabs", "value"))
+def update_prediction(industry, state, employment, establishments):
+    if not predict.available():
+        return None
+    if not employment or not establishments or employment < 1 or establishments < 1:
+        return html.P("Enter at least 1 worker and 1 establishment.", className="muted")
+    if establishments > employment:
+        return html.P("Establishments can't exceed workers (every location has at least one worker).",
+                      className="muted")
+
+    p = predict.predict(industry, state, employment, establishments)
+    actual = QCEW[(QCEW["industry_label"] == industry) & (QCEW["state_abbr"] == state)]
+    state_note = (f"Actual counties in {state} for this industry: median ${actual['annual_avg_wkly_wage'].median():,.0f}"
+                  f"/week across {len(actual)} counties." if len(actual) else
+                  f"No {state} counties for this industry in the data (all suppressed), so this is an extrapolation.")
+    vs_median = p["weekly_wage"] - p["industry_median"]
+    likely = "Likely above" if p["prob_above_median"] >= 0.5 else "Likely at or below"
+
+    return html.Div([
+        html.Div(className="kpi-row", children=[
+            _result_card("Predicted weekly wage (regression)", f"${p['weekly_wage']:,.0f}",
+                         f"≈ ${p['annual_wage']:,.0f} per year · {predict.report()['regression']['winner']}"),
+            _result_card("Chance of beating the industry median (classification)",
+                         f"{p['prob_above_median']:.0%}",
+                         f"{likely} the typical county · {predict.report()['classification']['winner']}"),
+            _result_card("Typical county in this industry", f"${p['industry_median']:,.0f}",
+                         f"national county median; prediction is {'+' if vs_median >= 0 else '-'}"
+                         f"${abs(vs_median):,.0f}/week"),
+        ]),
+        html.P(f"Workers per establishment: {p['workers_per_estab']:,.1f}. {state_note}", className="muted"),
+    ])
 
 
 if __name__ == "__main__":

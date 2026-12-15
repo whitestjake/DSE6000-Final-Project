@@ -1,4 +1,3 @@
-
 /* Dash loads every .css file in assets/ automatically. */
 body {
   margin: 0;
@@ -59,3 +58,8 @@ body {
 .data-table th { background: #f0f2f5; }
 
 .footer { color: #666; font-size: 13px; margin-top: 24px; }
+
+.muted { color: #666; font-size: 14px; }
+.num-input { width: 100%; max-width: 220px; padding: 7px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+.two-col { display: flex; flex-wrap: wrap; gap: 12px; }
+.two-col > div { flex: 1 1 440px; min-width: 0; }

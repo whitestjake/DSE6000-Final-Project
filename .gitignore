@@ -4,3 +4,4 @@ api.txt
 .gcloudignore
 Procfile
 .python-version
+/plots
