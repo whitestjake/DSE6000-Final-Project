@@ -297,11 +297,16 @@ def fetch_oews_zip(
 
     try:
         with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
-            xlsx_files = [name for name in zf.namelist() if name.lower().endswith(".xlsx")]
-            if not xlsx_files:
+            xlsx_files = sorted(name for name in zf.namelist() if name.lower().endswith(".xlsx"))
+            data_files = [n for n in xlsx_files if "_dl" in n.lower()] or xlsx_files  # skip field-description sheets
+            if not data_files:
                 raise BLSFeedError(f"No .xlsx file found inside {url}")
-            with zf.open(xlsx_files[0]) as f:
-                df = pd.read_excel(f, engine="openpyxl", dtype={"AREA": str, "area": str})
+            frames = []
+            for name in data_files:  # metro zip holds MSA + nonmetro files: read both
+                print(f"    reading {name}")
+                with zf.open(name) as f:
+                    frames.append(pd.read_excel(f, engine="openpyxl", dtype={"AREA": str, "area": str}))
+            df = pd.concat(frames, ignore_index=True)
     except zipfile.BadZipFile as exc:
         raise BLSFeedError(f"Invalid zip archive returned from {url}") from exc
 

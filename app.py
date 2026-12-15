@@ -24,25 +24,71 @@ import predict
 # Written insights: edit these as a team (rubric: "Written Insights & Narrative")
 # ==============================================================================
 INSIGHTS = {
-    "indexed": "TODO: Which price categories outran paychecks since 2019, and when did wages catch up (if ever)? "
-               "Try moving the slider to start in 2021 to see the inflation surge on its own.",
-    "real_wage": "TODO: When were real wages falling (orange)? Note the 2020 spike: low-wage jobs disappeared "
-                 "first, which raised the average (a composition effect, not raises).",
-    "slope": "TODO: Which categories rose the most between the two years, and how does the black wage line compare?",
-    "jolts_bars": "TODO: How did quits behave in 2021-2022 compared with layoffs? What does that say about worker "
-                  "bargaining power?",
-    "jolts_multiples": "TODO: Describe the shape of each series around 2020 and how quickly each returned to normal.",
-    "heatmap": "TODO: Where do shocks show up (2020 for unemployment, 2021-2022 for prices)? Any seasonal pattern?",
-    "map": "TODO: Where are the high-wage counties for this industry clustered? Urban hubs? Energy regions?",
-    "violin": "TODO: Which industry's weighted average (diamond) sits furthest right of its county distribution, "
-              "and why? (Task 3: typical county vs. typical worker.)",
-    "histogram": "TODO: How do the selected states' county wage distributions differ (center, spread, long tails)?",
-    "task3": "TODO: Which states have the biggest gap between typical worker and typical county, and what does that "
-             "reveal about where jobs in this industry are concentrated?",
-    "range": "TODO: Which occupations have the most upside from entry level to senior level, and which are flat?",
-    "bubble": "TODO: Do metros where this job is concentrated pay more? Is the relationship strong (see r)?",
-    "model": "TODO: Which inputs matter most? How well can scale and location alone predict pay, and what "
-             "might the models be missing (cost of living, specific employers, occupation mix)?",
+    "indexed": "Since January 2019, average hourly earnings rose roughly 34%, more than overall prices (CPI all "
+               "items, roughly +29%), so the average paycheck kept up with inflation as a whole. Essentials tell a "
+               "different story: energy spiked about 60% above its 2019 level in mid-2022, and food overtook wages "
+               "in 2022 and stayed ahead until 2025. Shelter climbed steadily and ended level with wages, so "
+               "housing absorbed all of the average worker's gains.",
+    "real_wage": "Real wages fell year over year for about two straight years, from spring 2021 to spring 2023, "
+                 "with drops of up to about 3%: the inflation surge outran raises. The 2020 spike (up to about "
+                 "+8%) is not a raise. Millions of low-wage workers lost jobs first, which pushed the average of "
+                 "those still employed up (a composition effect). Since mid-2023, real wages have grown modestly "
+                 "again, about 1-2% a year.",
+    "slope": "From 2019 to 2024, energy (+30%), food (+28%) and shelter (+26%) all rose faster than average "
+             "hourly earnings (+25%), while overall CPI (+23%) and core CPI (+21%) rose more slowly. Workers came "
+             "out slightly ahead on paper, but not on the necessities they can't easily cut back on.",
+    "jolts_bars": "Quits peaked in 2022 at about 4.2 million per month, nearly three times layoffs (about 1.5 "
+                  "million), the 'Great Resignation.' Workers left voluntarily because they had better options, "
+                  "which helps explain how wages eventually caught up with prices. 2020 was the only year layoffs "
+                  "exceeded quits, and by 2025 quits and hires had fallen back to around 2015-2017 levels.",
+    "jolts_multiples": "Spring 2020 shows up as a one-time shock: layoffs jumped to about 13 million in a "
+                       "single month while openings and quits collapsed. Recovery was fast and then overshot. "
+                       "Job openings peaked around 12 million in 2022 (about 70% above 2019) and quits reached "
+                       "about 4.5 million. Both have since cooled to at or below pre-pandemic levels, so the "
+                       "worker leverage of 2021-2022 has faded.",
+    "heatmap": "Monthly price changes cluster clearly: spring 2020 was deflationary (dark blue April, as energy "
+               "prices crashed), while late 2021 through mid-2022 shows the darkest red, peaking around June 2022. "
+               "For unemployment, April 2020 (nearly 15%) stands alone, followed by a slow fade through 2021 to "
+               "about 3.5% by 2023. October 2025 is missing because data collection stopped during the federal "
+               "shutdown.",
+    "map": "High-paying information counties cluster around major tech and media hubs, such as the San Francisco "
+           "Bay Area, the Seattle area and the Northeast corridor, while most rural counties pay far less. Scattered "
+           "bright counties in thinly populated areas often reflect a single large facility (such as a data "
+           "center). Gray counties are suppressed by BLS to protect employer confidentiality, which is common for "
+           "this industry in small counties.",
+    "violin": "Information has the widest gap between the typical county and the typical worker: the median "
+              "county pays $1,238/week, but the employment-weighted average is $3,394/week (+174%). Most "
+              "information jobs sit in a few high-paying tech hubs, so the national average describes those hubs, "
+              "not most places. Retail (+25%) and healthcare (+21%) show small gaps because those jobs follow "
+              "population and pay similarly everywhere.",
+    "task3": "In information, Washington and California stand out: the typical worker earns roughly $5,600-6,100 "
+             "a week, nearly four times the typical county's roughly $1,500, because jobs concentrate in Seattle-"
+             "and Bay Area-area counties. New York, Colorado, Georgia and Illinois show the same one-big-hub pattern "
+             "on a smaller scale. The point on the dashed line is DC, which has only one county, so the "
+             "two measures are the same by definition.",
+    "histogram": "Across all industries, Ohio's counties are tightly bunched around $1,000/week, Texas has the "
+                 "widest spread including the lowest-paying counties, and New York and California sit higher. "
+                 "California's and New York's long right tails (counties near $3,000-3,800/week) are a handful of "
+                 "very high-wage metro counties such as Silicon Valley and Manhattan, which is the same "
+                 "concentration effect seen in Task 3.",
+    "range": "The widest pay ranges, around $150,000-190,000 between the 10th and 90th percentiles, belong to "
+             "scientists, judges, financial sales agents and postsecondary teachers. In most of these jobs the "
+             "median sits much closer to the 10th percentile than the 90th, so high pay is reached by a minority "
+             "of senior workers. For workers worried about inflation, these are careers where experience pays "
+             "off, but entry-level pay is modest.",
+        "bubble": "For software developers, metros where the job is more concentrated tend to pay more (r = 0.60). "
+              "Most metros with below-average concentration (LQ < 1) pay about $100,000-140,000, while the "
+              "biggest tech hubs pay far more: the far-right bubble (San Jose, with about 7 times the national "
+              "concentration) has a median near $208,000, and the hubs around LQ 3 (San Francisco and Seattle) "
+              "pay about $170,000-175,000. Try a widespread occupation such as registered nurses or retail "
+              "salespersons: when a job exists everywhere, concentration has much less to do with pay.",
+    "model": "Gradient boosting won the regression (test R² 0.65, average error $149/week vs. Ridge's 0.60 and "
+             "$160) and random forest won the classification (77% accuracy, ROC-AUC 0.85 vs. logistic "
+             "regression's 76% and 0.84). Industry is by far the strongest predictor of wage level, and county "
+             "employment is the main driver of whether a county beats its industry's median: bigger labor markets "
+             "pay more, which connects to the Task 3 finding. The largest misses are high-wage tech-hub counties "
+             "the models underpredict, which suggests that occupation mix, specific employers and cost of living "
+             "explain the rest.",
 }
 
 INTRO = (

@@ -256,7 +256,9 @@ def msa_concentration_bubble(occ_code="15-1252", min_emp=500, include_nonmetro=F
     fig.update_yaxes(tickprefix="$", tickformat=",.0f")
     return finish(fig, f"{title_occ}: does concentration pay?",
                   f"Each bubble = a metro area (size = employment; metros with < {min_emp:,} "
-                  f"in this job excluded). Correlation r = {r:.2f}", note="OEWS May 2024")
+                  f"in this job excluded). "
+                  + (f"Correlation r = {r:.2f}" if not np.isnan(r) else "Too few metros for a correlation"),
+                  note="OEWS May 2024")
 
 
 # ------------------------------------------------------------------------------
@@ -452,7 +454,7 @@ def task3_state_scatter(industry="Information_Tech_Media", label_top=6) -> go.Fi
                       hovertemplate="County median $%{x:,.0f} · Worker average $%{y:,.0f}<br>"
                                     "%{customdata[0]} counties · gap %{customdata[1]:+.0f}%<extra></extra>")
     lo = min(s["unweighted_median_wkly"].min(), s["weighted_avg_wkly"].min()) * 0.95
-    hi = max(s["unweighted_median_wkly"].max(), s["weighted_avg_wkly"].max()) * 1.05
+    hi = max(s["unweighted_median_wkly"].max(), s["weighted_avg_wkly"].max()) * 1.1
     fig.add_trace(go.Scatter(x=[lo, hi], y=[lo, hi], mode="lines", name="y = x (no gap)",
                              line=dict(dash="dash", color=NEUTRAL), hoverinfo="skip"))
     fig.update_xaxes(tickprefix="$", tickformat=",.0f", range=[lo, hi])
