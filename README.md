@@ -64,7 +64,7 @@ Requires **Python 3.10 or newer** (developed on 3.12; deployed on 3.13).
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<whitestjake>/DSE6000-Final-Project.git
+git clone https://github.com/whitestjake/DSE6000-Final-Project.git
 cd DSE6000-Final-Project
 ```
 
