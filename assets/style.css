@@ -1,0 +1,61 @@
+
+/* Dash loads every .css file in assets/ automatically. */
+body {
+  margin: 0;
+  background: #f5f6f8;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+}
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 20px 40px; }
+
+.header h1 { margin: 0 0 8px; font-size: 32px; }
+.header .lead { font-size: 17px; line-height: 1.5; max-width: 900px; margin: 0 0 10px; }
+.header details { margin: 6px 0 10px; font-size: 15px; }
+.header summary { cursor: pointer; font-weight: bold; color: #0072B2; }
+.header ol { line-height: 1.5; }
+.team { color: #666; font-size: 14px; margin: 0 0 16px; }
+
+.tabs { margin-bottom: 16px; }
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; margin-bottom: 6px; }
+.control { min-width: 220px; flex: 1 1 260px; }
+.control-label { display: block; font-size: 13px; font-weight: bold; color: #444; margin-bottom: 4px; }
+.control input[type="checkbox"], .control input[type="radio"] { margin-right: 4px; }
+.control label { margin-right: 12px; font-size: 14px; }
+.dd-small { max-width: 160px; }
+
+.insight {
+  border-left: 4px solid #0072B2;
+  background: #f0f6fb;
+  padding: 10px 14px;
+  margin: 8px 0 0;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.kpi-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.kpi {
+  flex: 1 1 200px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 14px 16px;
+}
+.kpi-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #666; }
+.kpi-value { font-size: 30px; font-weight: bold; margin: 4px 0; color: #0072B2; }
+.kpi-sub { font-size: 13px; color: #666; }
+
+.prose { line-height: 1.5; }
+.data-table { border-collapse: collapse; width: 100%; font-size: 13px; margin-bottom: 18px; }
+.data-table th, .data-table td { border-bottom: 1px solid #e3e3e3; padding: 6px 8px; text-align: left; vertical-align: top; }
+.data-table th { background: #f0f2f5; }
+
+.footer { color: #666; font-size: 13px; margin-top: 24px; }
