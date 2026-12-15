@@ -28,7 +28,11 @@ INSIGHTS = {
                "items, roughly +29%), so the average paycheck kept up with inflation as a whole. Essentials tell a "
                "different story: energy spiked about 60% above its 2019 level in mid-2022, and food overtook wages "
                "in 2022 and stayed ahead until 2025. Shelter climbed steadily and ended level with wages, so "
-               "housing absorbed all of the average worker's gains.",
+               "housing absorbed all of the average worker's gains."
+               "\n\nCaveat: average hourly earnings is a pre-tax average across all private-sector workers, "
+               "excluding benefits, irregular bonuses, the self-employed and government workers. "
+               "It can also rise when low-wage workers lose jobs (as in 2020), "
+               "so it overstates how much the typical individual's pay grew.",
     "real_wage": "Real wages fell year over year for about two straight years, from spring 2021 to spring 2023, "
                  "with drops of up to about 3%: the inflation surge outran raises. The 2020 spike (up to about "
                  "+8%) is not a raise. Millions of low-wage workers lost jobs first, which pushed the average of "

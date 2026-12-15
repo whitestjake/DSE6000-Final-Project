@@ -38,6 +38,7 @@ body {
   margin: 8px 0 0;
   line-height: 1.5;
   font-size: 15px;
+  white-space: pre-line;
 }
 
 .kpi-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
