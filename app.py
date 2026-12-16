@@ -110,7 +110,7 @@ RESEARCH_QUESTIONS = [
     "Which occupations and metro areas offer the most room for pay to outrun inflation?",
 ]
 
-TEAM = "Group 9: Jacob White, Malak Amireh and Justin Krause"
+TEAM = "DSE 6000: Jacob White"
 
 # ==============================================================================
 # Data for control options
