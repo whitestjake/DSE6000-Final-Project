@@ -32,7 +32,8 @@ INSIGHTS = {
                "\n\nCaveat: average hourly earnings is a pre-tax average across all private-sector workers, "
                "excluding benefits, irregular bonuses, the self-employed and government workers. "
                "It can also rise when low-wage workers lose jobs (as in 2020), "
-               "so it overstates how much the typical individual's pay grew.",
+               "so it overstates how much the typical individual's pay grew. "
+               "Also CPI tracks things we buy, not things we actually make here in the U.S. so",
     "real_wage": "Real wages fell year over year for about two straight years, from spring 2021 to spring 2023, "
                  "with drops of up to about 3%: the inflation surge outran raises. The 2020 spike (up to about "
                  "+8%) is not a raise. Millions of low-wage workers lost jobs first, which pushed the average of "
@@ -110,7 +111,7 @@ RESEARCH_QUESTIONS = [
     "Which occupations and metro areas offer the most room for pay to outrun inflation?",
 ]
 
-TEAM = "DSE 6000: Jacob White"
+TEAM = "Author: Jacob White"
 
 # ==============================================================================
 # Data for control options
